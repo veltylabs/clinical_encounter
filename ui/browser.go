@@ -180,15 +180,18 @@ func Screens(d view.BrowserDeps) []view.Screen {
 	})
 	if err != nil {
 		// Error de configuración: se ve en la pantalla, nunca un menú al que le falta la ficha sin decir por qué.
-		return []view.Screen{{ID: ID, Label: Label, Icon: string(svg.Icon(ID)), Component: html.P().Text(err.Error()),
+		return []view.Screen{{ID: ID, Label: Label, Icon: string(svg.Icon(ID)), Main: html.P().Text(err.Error()),
 			Permission: model.ResourceOf(&clinicalencounter.MedicalHistoryModel), Help: Label}}
 	}
 	a.list = v
+	cards := v.Cards() // la ficha en la tarjeta principal; agenda del día y atenciones en la lateral
 	return []view.Screen{{
 		ID:         ID,
 		Label:      Label,
 		Icon:       string(svg.Icon(ID)),
-		Component:  v,
+		Main:       cards.Main,
+		Aside:      cards.Aside,
+		Focus:      cards.Focus,
 		Permission: model.ResourceOf(&clinicalencounter.MedicalHistoryModel),
 		Help:       Label,
 	}}

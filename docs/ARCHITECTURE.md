@@ -60,7 +60,7 @@ estados FSM que no tienen lógica de negocios correspondiente aún. Añadir éso
       `publish.go`) está retirada en favor de este contrato.
     - `view.Presenter` (`NewView(caller router.Caller) view.Presenter`) para UI, construido solo con
       `view`+`model`+`router` — la aplicación elige el renderizador. Reemplaza al paquete anterior `web/`,
-      que construía una UI concreta `webtyp/dom` + `webtyp/layout/rightpanel` directamente dentro del
+      que construía una UI concreta `webtyp/dom` + `webtyp/layout/twocolumns` directamente dentro del
       módulo y es eliminado — ver `docs/PLAN.md` Etapa 0/4 para el historial completo de reconciliación.
     - Las pruebas corren contra `storage/mem` (`orm.New(mem.New())`), nunca un driver concreto, y nunca un
       fake hand-rolled `orm.Executor`/`orm.Compiler` (el retirado paquete `web/mockdb` hizo esto

@@ -6,14 +6,14 @@ require (
 	webtyp.com/components v0.8.79
 	webtyp.com/crud v0.0.19
 	webtyp.com/ddl v0.0.59
-	webtyp.com/dom v0.13.33
+	webtyp.com/dom v0.13.34
 	webtyp.com/events v0.1.15
 	webtyp.com/fmt v1.0.3
 	webtyp.com/form v0.4.73
 	webtyp.com/html v0.0.30
 	webtyp.com/input v0.2.8
 	webtyp.com/lang v0.1.22
-	webtyp.com/layout v0.3.138
+	webtyp.com/layout v0.3.139
 	webtyp.com/model v0.2.27
 	webtyp.com/msgtype v0.1.2
 	webtyp.com/notify v0.2.2
@@ -23,7 +23,7 @@ require (
 	webtyp.com/svg v0.3.43
 	webtyp.com/time v0.6.7
 	webtyp.com/unixid v0.3.1
-	webtyp.com/view v0.6.94
+	webtyp.com/view v0.6.95
 )
 
 require (
@@ -38,5 +38,5 @@ require (
 	webtyp.com/icons v0.0.42 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
-	webtyp.com/widget v0.6.51 // indirect
+	webtyp.com/widget v0.6.52 // indirect
 )
