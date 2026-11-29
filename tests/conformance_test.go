@@ -49,9 +49,9 @@ func TestView_ListPopulatesItems(t *testing.T) {
 	if len(items) != 1 || items[0].ID != "mh_1" || items[0].Label != "Control" {
 		t.Fatalf("unexpected items: %+v", items)
 	}
-	// MedicalHistory does not allow Create (visits are created by CreateVisit, not through the API), so the list offers no Saver.
-	if _, ok := p.(view.Saver); ok {
-		t.Error("expected no Saver capability: MedicalHistory.Allow() has no Create")
+	// MedicalHistory permite Create (el doctor crea la ficha desde la pantalla): la vista ofrece Saver.
+	if _, ok := p.(view.Saver); !ok {
+		t.Error("expected Saver capability: MedicalHistory.Allow() includes Create")
 	}
 	if _, ok := p.(view.Deleter); ok {
 		t.Error("expected no Deleter capability (no WithDeleteOp by design)")

@@ -47,14 +47,14 @@ func (m *MedicalHistory) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.
 func (m *MedicalHistory) IsNil() bool { return m == nil }
 
 func (m *MedicalHistory) EncodeFields(w model.FieldWriter) {
-	w.String("id", m.Id)
+	if m.Id != "" { w.String("id", m.Id) }
 	w.String("tenant_id", m.TenantId)
 	w.String("patient_id", m.PatientId)
 	w.String("doctor_id", m.DoctorId)
 	w.String("reservation_id", m.ReservationId)
 	w.String("service_id", m.ServiceId)
 	w.String("status", m.Status)
-	w.Int("attention_at", int64(m.AttentionAt))
+	if m.AttentionAt != 0 { w.Int("attention_at", int64(m.AttentionAt)) }
 	w.String("reason", m.Reason)
 	w.String("diagnostic", m.Diagnostic)
 	w.String("prescription", m.Prescription)
@@ -689,6 +689,9 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		Store: m.StoreMedicalHistory(),
 		Rules: MedicalHistoryModel.Rules,
 		MFA: MedicalHistoryModel.MFA,
+		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
+			return rec.(*MedicalHistory).Create(a, tx, m)
+		},
 		Update: func(a crud.CurrentUser, tx crud.Tx, old, next model.Model, fields []string) (crud.RuleAnswer, error) {
 			return next.(*MedicalHistory).Update(a, tx, old.(*MedicalHistory), fields, m)
 		},

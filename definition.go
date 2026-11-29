@@ -7,18 +7,18 @@ import (
 
 var MedicalHistoryModel = model.Definition{
 	Name:          "medical_history",
-	Allow:         model.Read | model.Update,
-	Rules:         model.Rules{Read: model.AddMyBusinessRule, Update: model.AddMyBusinessRule},
+	Allow:         model.Create | model.Read | model.Update,
+	Rules:         model.Rules{Create: model.AddMyBusinessRule, Read: model.AddMyBusinessRule, Update: model.AddMyBusinessRule},
 	ExternalCalls: []model.ExternalCallDefinition{{Name: "DeductSupplies", Mode: model.RetryInBackground, MaxAttempts: 3}},
 	Fields: model.Fields{
-		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}},
+		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, OmitEmpty: true},
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
 		{Name: "patient_id", Type: input.Text(), NotNull: true},
 		{Name: "doctor_id", Type: input.Text(), NotNull: true},
 		{Name: "reservation_id", Type: input.Text()},
 		{Name: "service_id", Type: input.Text()},
 		{Name: "status", Type: input.Select(), NotNull: true},
-		{Name: "attention_at", Type: model.UnixTime(), NotNull: true, Item: model.ItemBadge},
+		{Name: "attention_at", Type: model.UnixTime(), OmitEmpty: true, ServerOnly: true, Item: model.ItemBadge},
 		{Name: "reason", Type: input.Textarea(), NotNull: true, Item: model.ItemLabel},
 		{Name: "diagnostic", Type: input.Textarea()},
 		{Name: "prescription", Type: input.Textarea()},

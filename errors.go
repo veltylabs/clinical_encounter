@@ -10,5 +10,6 @@ const (
 	ErrSupplyUseOff    model.Invalid  = "supply use is not enabled"
 	ErrLineDeducted    model.Conflict = "cannot modify a deducted line"
 	ErrLineNotPending  model.Conflict = "line is not pending deduction"
-	ErrNotProfessional model.Invalid  = "only the professional of the visit can complete it"
+	ErrNotProfessional    model.Invalid = "only the professional of the visit can complete it"
+	ErrPatientNotInAgenda model.Invalid = "patient is not on your agenda today"
 )
