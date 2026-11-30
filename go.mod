@@ -4,7 +4,7 @@ go 1.26.8
 
 require (
 	webtyp.com/components v0.8.81
-	webtyp.com/crud v0.0.20
+	webtyp.com/crud v0.0.21
 	webtyp.com/ddl v0.0.59
 	webtyp.com/dom v0.13.34
 	webtyp.com/events v0.1.15
@@ -18,7 +18,7 @@ require (
 	webtyp.com/msgtype v0.1.2
 	webtyp.com/notify v0.2.2
 	webtyp.com/orm v0.12.42
-	webtyp.com/router v0.5.10
+	webtyp.com/router v0.5.11
 	webtyp.com/storage v0.2.8
 	webtyp.com/svg v0.3.43
 	webtyp.com/time v0.6.7

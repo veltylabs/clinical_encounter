@@ -34,7 +34,7 @@ func (m *Module) patientInMyAgendaToday(userID, patientID string) (bool, error) 
 	if m.zone.Name() != "" {
 		date = m.zone.Date(time.NowUnix())
 	}
-	agenda, err := m.MyAgenda(MyAgendaArgs{TenantId: m.tenantID, UserId: userID, Date: date})
+	agenda, err := m.MyAgenda(MyAgendaArgs{UserId: userID, Date: date})
 	if err != nil {
 		return false, err
 	}

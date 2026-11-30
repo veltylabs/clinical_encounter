@@ -58,7 +58,6 @@ var MyAgendaArgsModel = model.Definition{
 	Name: "my_agenda_args",
 	Wire: true,
 	Fields: model.Fields{
-		{Name: "tenant_id", Type: model.Text()},
 		{Name: "user_id", Type: model.Text()},
 		{Name: "date", Type: model.Text()},
 	},
@@ -84,7 +83,6 @@ var MyAgendaResultModel = model.Definition{
 	Allow: model.Read,
 	Rules: model.Rules{Read: model.AddMyBusinessRule},
 	Fields: model.Fields{
-		{Name: "tenant_id", Type: model.Text(), OmitEmpty: true}, // filter
 		{Name: "date", Type: model.Text(), OmitEmpty: true},      // filter
 		// Resultado: OmitEmpty para que el filtro (solo date) viaje en la query de un GET sin campos vacíos ni un array.
 		{Name: "staff_id", Type: model.Text(), OmitEmpty: true},
@@ -141,7 +139,6 @@ var RecentPatientsModel = model.Definition{
 	Allow: model.Read,
 	Rules: model.Rules{Read: model.AddMyBusinessRule},
 	Fields: model.Fields{
-		{Name: "tenant_id", Type: model.Text(), OmitEmpty: true}, // filter field
 		{Name: "limit", Type: model.Int(), OmitEmpty: true},      // filter field
 	},
 }

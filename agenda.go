@@ -7,10 +7,7 @@ import (
 
 // MyAgenda resuelve la agenda del día para un profesional identificado por su usuario.
 func (m *Module) MyAgenda(args MyAgendaArgs) (*MyAgendaResult, error) {
-	tenantID := args.TenantId
-	if tenantID == "" {
-		tenantID = m.tenantID
-	}
+	tenantID := m.tenantID
 	if m.doctors == nil || args.UserId == "" {
 		return &MyAgendaResult{}, nil
 	}

@@ -105,7 +105,7 @@ func newAgendaModule(t *testing.T, notices clinicalencounter.Notifier) (*clinica
 // La agenda del día trae cada reserva activa con su estado, la edad del paciente y el nombre del servicio.
 func TestMyAgenda(t *testing.T) {
 	m, _ := newAgendaModule(t, nil)
-	res, err := m.MyAgenda(clinicalencounter.MyAgendaArgs{TenantId: "t1", UserId: "user-doc-1", Date: "2026-11-04"})
+	res, err := m.MyAgenda(clinicalencounter.MyAgendaArgs{UserId: "user-doc-1", Date: "2026-11-04"})
 	if err != nil {
 		t.Fatalf("MyAgenda: %v", err)
 	}

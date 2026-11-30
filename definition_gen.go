@@ -293,7 +293,6 @@ func ReadAllCreateVisitArgs(qb *orm.QB) (CreateVisitArgsList, error) {
 }
 
 type MyAgendaArgs struct {
-	TenantId string
 	UserId string
 	Date string
 }
@@ -304,18 +303,16 @@ func (m *MyAgendaArgs) Wire() bool { return true }
 
 func (m *MyAgendaArgs) Schema() []model.Field { return MyAgendaArgsModel.Fields }
 
-func (m *MyAgendaArgs) Pointers() []any { return []any{&m.TenantId, &m.UserId, &m.Date} }
+func (m *MyAgendaArgs) Pointers() []any { return []any{&m.UserId, &m.Date} }
 
 func (m *MyAgendaArgs) IsNil() bool { return m == nil }
 
 func (m *MyAgendaArgs) EncodeFields(w model.FieldWriter) {
-	w.String("tenant_id", m.TenantId)
 	w.String("user_id", m.UserId)
 	w.String("date", m.Date)
 }
 
 func (m *MyAgendaArgs) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
 	if v, ok := r.String("user_id"); ok { m.UserId = v }
 	if v, ok := r.String("date"); ok { m.Date = v }
 }
@@ -391,7 +388,6 @@ func (m *AgendaEntry) Validate(action byte) error {
 }
 
 type MyAgendaResult struct {
-	TenantId string
 	Date string
 	StaffId string
 	DoctorName string
@@ -403,12 +399,11 @@ func (m *MyAgendaResult) ModelName() string { return "my_agenda_result" }
 
 func (m *MyAgendaResult) Schema() []model.Field { return MyAgendaResultModel.Fields }
 
-func (m *MyAgendaResult) Pointers() []any { return []any{&m.TenantId, &m.Date, &m.StaffId, &m.DoctorName, &m.DoctorSpecialty, &m.Entries} }
+func (m *MyAgendaResult) Pointers() []any { return []any{&m.Date, &m.StaffId, &m.DoctorName, &m.DoctorSpecialty, &m.Entries} }
 
 func (m *MyAgendaResult) IsNil() bool { return m == nil }
 
 func (m *MyAgendaResult) EncodeFields(w model.FieldWriter) {
-	if m.TenantId != "" { w.String("tenant_id", m.TenantId) }
 	if m.Date != "" { w.String("date", m.Date) }
 	if m.StaffId != "" { w.String("staff_id", m.StaffId) }
 	if m.DoctorName != "" { w.String("doctor_name", m.DoctorName) }
@@ -424,7 +419,6 @@ func (m *MyAgendaResult) EncodeFields(w model.FieldWriter) {
 }
 
 func (m *MyAgendaResult) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
 	if v, ok := r.String("date"); ok { m.Date = v }
 	if v, ok := r.String("staff_id"); ok { m.StaffId = v }
 	if v, ok := r.String("doctor_name"); ok { m.DoctorName = v }
@@ -635,7 +629,6 @@ func (m *UpsertSupplyUseArgs) Validate(action byte) error {
 }
 
 type RecentPatients struct {
-	TenantId string
 	Limit int64
 }
 
@@ -643,17 +636,15 @@ func (m *RecentPatients) ModelName() string { return "recent_patients" }
 
 func (m *RecentPatients) Schema() []model.Field { return RecentPatientsModel.Fields }
 
-func (m *RecentPatients) Pointers() []any { return []any{&m.TenantId, &m.Limit} }
+func (m *RecentPatients) Pointers() []any { return []any{&m.Limit} }
 
 func (m *RecentPatients) IsNil() bool { return m == nil }
 
 func (m *RecentPatients) EncodeFields(w model.FieldWriter) {
-	if m.TenantId != "" { w.String("tenant_id", m.TenantId) }
 	if m.Limit != 0 { w.Int("limit", m.Limit) }
 }
 
 func (m *RecentPatients) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
 	if v, ok := r.Int("limit"); ok { m.Limit = v }
 }
 

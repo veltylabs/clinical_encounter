@@ -15,18 +15,16 @@ const defaultRecentPatientsLimit = 200
 // por un ID que nadie ha memorizado. Obtenido enteramente de los datos propios
 // de este módulo — sin dependencia cruzada de módulos en un directorio de pacientes/clientes, que
 // aún no existe (ver ARCHITECTURE.md).
-// Ejemplo: module.ListRecentPatients("tenant1", 10)
-func (m *Module) ListRecentPatients(tenantId string, limit int) ([]*MedicalHistory, error) {
-	if tenantId == "" {
-		return nil, ErrTenantRequired
-	}
+// El tenant es el de la instalación (Deps.TenantID), nunca el del llamador.
+// Ejemplo: module.ListRecentPatients(10)
+func (m *Module) ListRecentPatients(limit int) ([]*MedicalHistory, error) {
 	if limit <= 0 {
 		limit = defaultRecentPatientsLimit
 	}
 
 	var rec MedicalHistory
 	qb := m.db.Query(&rec).
-		Where(MedicalHistory_.TenantId).Eq(tenantId).
+		Where(MedicalHistory_.TenantId).Eq(m.tenantID).
 		OrderBy(MedicalHistory_.AttentionAt).Desc()
 	rows, err := ReadAllMedicalHistory(qb)
 	if err != nil {

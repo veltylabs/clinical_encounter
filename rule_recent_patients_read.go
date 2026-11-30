@@ -10,7 +10,7 @@ func (p *RecentPatients) Read(a crud.CurrentUser, filter *RecentPatients, args c
 	if filter.Limit > 0 {
 		limit = int(filter.Limit)
 	}
-	res, err := m.ListRecentPatients(filter.TenantId, limit)
+	res, err := m.ListRecentPatients(limit)
 	if err != nil {
 		return nil, err
 	}

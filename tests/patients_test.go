@@ -22,7 +22,7 @@ func TestListRecentPatients_DedupesByPatientMostRecentFirst(t *testing.T) {
 		}
 	}
 
-	patients, err := m.ListRecentPatients("t1", 0)
+	patients, err := m.ListRecentPatients(0)
 	if err != nil {
 		t.Fatalf("ListRecentPatients: %v", err)
 	}
@@ -50,7 +50,7 @@ func TestListRecentPatients_RespectsLimit(t *testing.T) {
 		}
 	}
 
-	patients, err := m.ListRecentPatients("t1", 2)
+	patients, err := m.ListRecentPatients(2)
 	if err != nil {
 		t.Fatalf("ListRecentPatients: %v", err)
 	}
@@ -61,7 +61,7 @@ func TestListRecentPatients_RespectsLimit(t *testing.T) {
 
 func TestListRecentPatients_EmptyWhenNoVisits(t *testing.T) {
 	m := setup(t)
-	patients, err := m.ListRecentPatients("t1", 0)
+	patients, err := m.ListRecentPatients(0)
 	if err != nil {
 		t.Fatalf("ListRecentPatients: %v", err)
 	}
