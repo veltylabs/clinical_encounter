@@ -64,7 +64,7 @@ require (
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/notify v0.2.2 // indirect
-	webtyp.com/orm v0.12.42 // indirect
+	webtyp.com/orm v0.12.45 // indirect
 	webtyp.com/postgres v0.4.48 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
 	webtyp.com/router v0.5.11 // indirect
