@@ -11,8 +11,8 @@ require (
 	github.com/veltylabs/clinical_encounter v0.2.87
 	webtyp.com/apptest v0.0.0-00010101000000-000000000000
 	webtyp.com/components v0.8.81
-	webtyp.com/lang v0.1.22
-	webtyp.com/widget v0.6.54
+	webtyp.com/lang v0.1.24
+	webtyp.com/widget v0.6.58
 )
 
 require (
@@ -32,7 +32,7 @@ require (
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/crud v0.0.22 // indirect
-	webtyp.com/css v0.4.34 // indirect
+	webtyp.com/css v0.4.37 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.59 // indirect
 	webtyp.com/definitioncheck v0.0.10 // indirect
@@ -55,23 +55,23 @@ require (
 	webtyp.com/icons v0.0.42 // indirect
 	webtyp.com/image v0.1.16 // indirect
 	webtyp.com/input v0.2.8 // indirect
-	webtyp.com/js v0.1.8 // indirect
+	webtyp.com/js v0.1.10 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
 	webtyp.com/layout v0.3.141 // indirect
 	webtyp.com/mcp v0.3.37 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
-	webtyp.com/model v0.2.27 // indirect
+	webtyp.com/model v0.2.29 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/notify v0.2.2 // indirect
 	webtyp.com/orm v0.12.45 // indirect
 	webtyp.com/postgres v0.4.48 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
-	webtyp.com/router v0.5.11 // indirect
+	webtyp.com/router v0.5.15 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
-	webtyp.com/sitec v0.2.117 // indirect
+	webtyp.com/sitec v0.2.119 // indirect
 	webtyp.com/storage v0.2.8 // indirect
 	webtyp.com/svg v0.3.43 // indirect
 	webtyp.com/time v0.6.7 // indirect
