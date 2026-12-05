@@ -3,7 +3,6 @@ package clinical_encounter
 import "webtyp.com/orm"
 
 // defaultRecentPatientsLimit limita el escaneo cuando el llamador pasa Limit<=0.
-// Ejemplo: const l = defaultRecentPatientsLimit
 // medical_history comienza vacío en producción (ver docs/PLAN_MODEL_MIGRATION.md
 // — este módulo no hereda las filas de la tabla heredada medicalhistory), por lo que
 // un escaneo completo de tabla y deduplicación en Go es barato hoy; revisar con una
@@ -17,7 +16,7 @@ const defaultRecentPatientsLimit = 200
 // de este módulo — sin dependencia cruzada de módulos en un directorio de pacientes/clientes, que
 // aún no existe (ver ARCHITECTURE.md).
 // El tenant es el de la instalación (Deps.TenantID), nunca el del llamador.
-// Ejemplo: module.ListRecentPatients(10)
+// Ejemplo: rows, err := m.ListRecentPatients(10)
 func (m *Module) ListRecentPatients(limit int) ([]*MedicalHistory, error) {
 	if limit <= 0 {
 		limit = defaultRecentPatientsLimit
