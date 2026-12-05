@@ -16,7 +16,7 @@ const defaultRecentPatientsLimit = 200
 // de este módulo — sin dependencia cruzada de módulos en un directorio de pacientes/clientes, que
 // aún no existe (ver ARCHITECTURE.md).
 // El tenant es el de la instalación (Deps.TenantID), nunca el del llamador.
-// Ejemplo: module.ListRecentPatients(10)
+// Ejemplo: rows, err := m.ListRecentPatients(10)
 func (m *Module) ListRecentPatients(limit int) ([]*MedicalHistory, error) {
 	if limit <= 0 {
 		limit = defaultRecentPatientsLimit

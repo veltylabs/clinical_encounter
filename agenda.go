@@ -6,6 +6,7 @@ import (
 )
 
 // MyAgenda resuelve la agenda del día para un profesional identificado por su usuario.
+// Ejemplo: res, err := m.MyAgenda(MyAgendaArgs{UserId: "u1", Date: "2026-12-04"})
 func (m *Module) MyAgenda(args MyAgendaArgs) (*MyAgendaResult, error) {
 	tenantID := m.tenantID
 	if m.doctors == nil || args.UserId == "" {
