@@ -8,7 +8,7 @@ replace (
 )
 
 require (
-	github.com/veltylabs/clinical_encounter v0.2.87
+	github.com/veltylabs/clinical_encounter v0.2.88
 	webtyp.com/apptest v0.0.0-00010101000000-000000000000
 	webtyp.com/components v0.8.86
 	webtyp.com/lang v0.1.24
