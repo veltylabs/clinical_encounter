@@ -7,7 +7,13 @@ import (
 )
 
 func (next *MedicalHistory) Update(a crud.CurrentUser, tx crud.Tx, old *MedicalHistory, fields []string, m *Module) (crud.RuleAnswer, error) {
-	if old.DoctorId != a.UserID {
+	sameDoctor := old.DoctorId == a.UserID
+	if !sameDoctor && m.doctors != nil && a.UserID != "" {
+		if staffID, _, _, found, err := m.doctors.StaffByUser(m.tenantID, a.UserID); err == nil && found && old.DoctorId == staffID {
+			sameDoctor = true
+		}
+	}
+	if !sameDoctor {
 		return crud.RuleAnswer{}, &model.FieldError{Field: "doctor_id", Err: ErrNotProfessional}
 	}
 	if old.Status == StatusCompleted || old.Status == StatusCancelled {

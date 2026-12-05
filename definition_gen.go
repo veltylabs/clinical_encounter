@@ -7,6 +7,7 @@ import (
 	"webtyp.com/orm"
 	"webtyp.com/crud"
 	"webtyp.com/fmt"
+	"webtyp.com/storage"
 	"webtyp.com/time"
 )
 
@@ -34,8 +35,7 @@ type MedicalHistory struct {
 
 func (m *MedicalHistory) ModelName() string { return "medical_history" }
 
-// MedicalHistoryDeductSupplies es el tipo ExternalCall para medical_history.DeductSupplies.
-// Ejemplo: call := &MedicalHistoryDeductSupplies{ID: "123"}
+// MedicalHistoryDeductSupplies is the ExternalCall type for medical_history.DeductSupplies.
 type MedicalHistoryDeductSupplies struct{}
 
 func (MedicalHistoryDeductSupplies) ModelName() string { return "medical_history.DeductSupplies" }
@@ -47,14 +47,14 @@ func (m *MedicalHistory) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.
 func (m *MedicalHistory) IsNil() bool { return m == nil }
 
 func (m *MedicalHistory) EncodeFields(w model.FieldWriter) {
-	w.String("id", m.Id)
+	if m.Id != "" { w.String("id", m.Id) }
 	w.String("tenant_id", m.TenantId)
 	w.String("patient_id", m.PatientId)
 	w.String("doctor_id", m.DoctorId)
 	w.String("reservation_id", m.ReservationId)
 	w.String("service_id", m.ServiceId)
 	w.String("status", m.Status)
-	w.Int("attention_at", int64(m.AttentionAt))
+	if m.AttentionAt != 0 { w.Int("attention_at", int64(m.AttentionAt)) }
 	w.String("reason", m.Reason)
 	w.String("diagnostic", m.Diagnostic)
 	w.String("prescription", m.Prescription)
@@ -107,7 +107,7 @@ func (*MedicalHistory) Allow() model.Action     { return MedicalHistoryModel.All
 func (*MedicalHistoryList) Allow() model.Action { return MedicalHistoryModel.Allow }
 
 func (m *MedicalHistory) Item() model.Item {
-	return model.Item{ID: m.Id, Label: m.Reason, Description: m.Status, Badge: fmt.Convert(int64(m.AttentionAt)).String()}
+	return model.Item{ID: m.Id, Label: m.Reason, Description: m.DoctorNameSnapshot, Badge: fmt.Convert(int64(m.AttentionAt)).String()}
 }
 
 var MedicalHistory_ = struct {
@@ -293,7 +293,6 @@ func ReadAllCreateVisitArgs(qb *orm.QB) (CreateVisitArgsList, error) {
 }
 
 type MyAgendaArgs struct {
-	TenantId string
 	UserId string
 	Date string
 }
@@ -304,18 +303,16 @@ func (m *MyAgendaArgs) Wire() bool { return true }
 
 func (m *MyAgendaArgs) Schema() []model.Field { return MyAgendaArgsModel.Fields }
 
-func (m *MyAgendaArgs) Pointers() []any { return []any{&m.TenantId, &m.UserId, &m.Date} }
+func (m *MyAgendaArgs) Pointers() []any { return []any{&m.UserId, &m.Date} }
 
 func (m *MyAgendaArgs) IsNil() bool { return m == nil }
 
 func (m *MyAgendaArgs) EncodeFields(w model.FieldWriter) {
-	w.String("tenant_id", m.TenantId)
 	w.String("user_id", m.UserId)
 	w.String("date", m.Date)
 }
 
 func (m *MyAgendaArgs) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
 	if v, ok := r.String("user_id"); ok { m.UserId = v }
 	if v, ok := r.String("date"); ok { m.Date = v }
 }
@@ -340,13 +337,16 @@ type AgendaEntry struct {
 	TimeLabel string
 	ReservationId string
 	ServiceId string
+	ServiceName string
+	PatientAge int64
+	ReservationStatus string
 }
 
 func (m *AgendaEntry) ModelName() string { return "agenda_entry" }
 
 func (m *AgendaEntry) Schema() []model.Field { return AgendaEntryModel.Fields }
 
-func (m *AgendaEntry) Pointers() []any { return []any{&m.PatientId, &m.PatientName, &m.PatientDocument, &m.TimeLabel, &m.ReservationId, &m.ServiceId} }
+func (m *AgendaEntry) Pointers() []any { return []any{&m.PatientId, &m.PatientName, &m.PatientDocument, &m.TimeLabel, &m.ReservationId, &m.ServiceId, &m.ServiceName, &m.PatientAge, &m.ReservationStatus} }
 
 func (m *AgendaEntry) IsNil() bool { return m == nil }
 
@@ -357,6 +357,9 @@ func (m *AgendaEntry) EncodeFields(w model.FieldWriter) {
 	w.String("time_label", m.TimeLabel)
 	w.String("reservation_id", m.ReservationId)
 	w.String("service_id", m.ServiceId)
+	w.String("service_name", m.ServiceName)
+	w.Int("patient_age", m.PatientAge)
+	w.String("reservation_status", m.ReservationStatus)
 }
 
 func (m *AgendaEntry) DecodeFields(r model.FieldReader) {
@@ -366,6 +369,9 @@ func (m *AgendaEntry) DecodeFields(r model.FieldReader) {
 	if v, ok := r.String("time_label"); ok { m.TimeLabel = v }
 	if v, ok := r.String("reservation_id"); ok { m.ReservationId = v }
 	if v, ok := r.String("service_id"); ok { m.ServiceId = v }
+	if v, ok := r.String("service_name"); ok { m.ServiceName = v }
+	if v, ok := r.Int("patient_age"); ok { m.PatientAge = v }
+	if v, ok := r.String("reservation_status"); ok { m.ReservationStatus = v }
 }
 
 type AgendaEntryList []*AgendaEntry
@@ -382,7 +388,6 @@ func (m *AgendaEntry) Validate(action byte) error {
 }
 
 type MyAgendaResult struct {
-	TenantId string
 	Date string
 	StaffId string
 	DoctorName string
@@ -394,26 +399,26 @@ func (m *MyAgendaResult) ModelName() string { return "my_agenda_result" }
 
 func (m *MyAgendaResult) Schema() []model.Field { return MyAgendaResultModel.Fields }
 
-func (m *MyAgendaResult) Pointers() []any { return []any{&m.TenantId, &m.Date, &m.StaffId, &m.DoctorName, &m.DoctorSpecialty, &m.Entries} }
+func (m *MyAgendaResult) Pointers() []any { return []any{&m.Date, &m.StaffId, &m.DoctorName, &m.DoctorSpecialty, &m.Entries} }
 
 func (m *MyAgendaResult) IsNil() bool { return m == nil }
 
 func (m *MyAgendaResult) EncodeFields(w model.FieldWriter) {
-	if m.TenantId != "" { w.String("tenant_id", m.TenantId) }
 	if m.Date != "" { w.String("date", m.Date) }
-	w.String("staff_id", m.StaffId)
-	w.String("doctor_name", m.DoctorName)
-	w.String("doctor_specialty", m.DoctorSpecialty)
+	if m.StaffId != "" { w.String("staff_id", m.StaffId) }
+	if m.DoctorName != "" { w.String("doctor_name", m.DoctorName) }
+	if m.DoctorSpecialty != "" { w.String("doctor_specialty", m.DoctorSpecialty) }
+	if len(m.Entries) != 0 {
 		{
 			arr := w.Array("entries", len(m.Entries))
 			for _, x := range m.Entries {
 				arr.Object(&x)
 			}
 		}
+	}
 }
 
 func (m *MyAgendaResult) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
 	if v, ok := r.String("date"); ok { m.Date = v }
 	if v, ok := r.String("staff_id"); ok { m.StaffId = v }
 	if v, ok := r.String("doctor_name"); ok { m.DoctorName = v }
@@ -461,8 +466,7 @@ type EncounterSupply struct {
 
 func (m *EncounterSupply) ModelName() string { return "encounter_supply" }
 
-// EncounterSupplyDeduct es el tipo ExternalCall para encounter_supply.Deduct.
-// Ejemplo: call := &EncounterSupplyDeduct{ID: "123"}
+// EncounterSupplyDeduct is the ExternalCall type for encounter_supply.Deduct.
 type EncounterSupplyDeduct struct{}
 
 func (EncounterSupplyDeduct) ModelName() string { return "encounter_supply.Deduct" }
@@ -625,7 +629,6 @@ func (m *UpsertSupplyUseArgs) Validate(action byte) error {
 }
 
 type RecentPatients struct {
-	TenantId string
 	Limit int64
 }
 
@@ -633,17 +636,15 @@ func (m *RecentPatients) ModelName() string { return "recent_patients" }
 
 func (m *RecentPatients) Schema() []model.Field { return RecentPatientsModel.Fields }
 
-func (m *RecentPatients) Pointers() []any { return []any{&m.TenantId, &m.Limit} }
+func (m *RecentPatients) Pointers() []any { return []any{&m.Limit} }
 
 func (m *RecentPatients) IsNil() bool { return m == nil }
 
 func (m *RecentPatients) EncodeFields(w model.FieldWriter) {
-	if m.TenantId != "" { w.String("tenant_id", m.TenantId) }
 	if m.Limit != 0 { w.Int("limit", m.Limit) }
 }
 
 func (m *RecentPatients) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
 	if v, ok := r.Int("limit"); ok { m.Limit = v }
 }
 
@@ -663,18 +664,15 @@ func (m *RecentPatients) Validate(action byte) error {
 func (*RecentPatients) Allow() model.Action     { return RecentPatientsModel.Allow }
 func (*RecentPatientsList) Allow() model.Action { return RecentPatientsModel.Allow }
 
-// ModelName es la identidad del módulo: Definition.Name.
-// Ejemplo: name := ModelName
+// ModelName is the module identity: Definition.Name.
 const ModelName = "clinical_encounter"
 
 func (m *Module) ModelName() string { return ModelName }
 
-// Definition es la declaración del módulo (definition.go); crud.Mount la compara con lo que montó MountOperations.
-// Ejemplo: def := Definition
+// Definition is the module's declaration (definition.go); crud.Mount compares it with what MountOperations mounted.
 func (m *Module) Definition() model.ModuleDefinition { return Definition }
 
-// MountOperations ofrece cada entidad del módulo: las acciones que su modelo permite, con validación de crud y las reglas escritas en rule_*.go.
-// Ejemplo: MountOperations(reg)
+// MountOperations offers every entity of the module: the actions its model allows, with crud's validation and the rules written in rule_*.go.
 func (m *Module) MountOperations(reg crud.Registry) {
 	reg.AddStoredEntity(crud.StoredEntity{
 		Model: &MedicalHistory{},
@@ -682,8 +680,14 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		Store: m.StoreMedicalHistory(),
 		Rules: MedicalHistoryModel.Rules,
 		MFA: MedicalHistoryModel.MFA,
+		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
+			return rec.(*MedicalHistory).Create(a, tx, m)
+		},
 		Update: func(a crud.CurrentUser, tx crud.Tx, old, next model.Model, fields []string) (crud.RuleAnswer, error) {
 			return next.(*MedicalHistory).Update(a, tx, old.(*MedicalHistory), fields, m)
+		},
+		Search: func(a crud.CurrentUser, filter model.Model) ([]storage.Condition, error) {
+			return (&MedicalHistory{}).Search(a, filter.(*MedicalHistory), m)
 		},
 		ExternalCalls: MedicalHistoryModel.ExternalCalls,
 		Calls: map[string]crud.ExternalCallFunc{

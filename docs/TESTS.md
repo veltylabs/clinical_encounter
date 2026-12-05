@@ -34,3 +34,5 @@
 | [TestGetVisit_NotFound](../tests/visit_test.go) | regla |
 | [TestGetVisit_TenantIsolation](../tests/visit_test.go) | regla |
 | [TestListVisitsByPatient](../tests/visit_test.go) | regla |
+| [TestAgendaChange_NotifiesTheDoctor](../tests/agenda_test.go) | Cambio de agenda notifica al profesional |
+| [TestAttendable](../tests/agenda_test.go) | Solo atenciones atendibles aparecen en agenda |

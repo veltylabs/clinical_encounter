@@ -1,25 +1,24 @@
 package clinical_encounter
 
 import (
-	"webtyp.com/fmt"
 	"webtyp.com/input"
 	"webtyp.com/model"
 )
 
 var MedicalHistoryModel = model.Definition{
 	Name:          "medical_history",
-	Allow:         model.Read | model.Update,
-	Rules:         model.Rules{Read: model.HaveNoBusinessRule, Update: model.AddMyBusinessRule},
+	Allow:         model.Create | model.Read | model.Update,
+	Rules:         model.Rules{Create: model.AddMyBusinessRule, Read: model.AddMyBusinessRule, Update: model.AddMyBusinessRule},
 	ExternalCalls: []model.ExternalCallDefinition{{Name: "DeductSupplies", Mode: model.RetryInBackground, MaxAttempts: 3}},
 	Fields: model.Fields{
-		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}},
+		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, OmitEmpty: true},
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
 		{Name: "patient_id", Type: input.Text(), NotNull: true},
 		{Name: "doctor_id", Type: input.Text(), NotNull: true},
 		{Name: "reservation_id", Type: input.Text()},
 		{Name: "service_id", Type: input.Text()},
-		{Name: "status", Type: input.Select(), NotNull: true, Item: model.ItemDescription},
-		{Name: "attention_at", Type: model.UnixTime(), NotNull: true, Item: model.ItemBadge},
+		{Name: "status", Type: input.Select(), NotNull: true},
+		{Name: "attention_at", Type: model.UnixTime(), OmitEmpty: true, ServerOnly: true, Item: model.ItemBadge},
 		{Name: "reason", Type: input.Textarea(), NotNull: true, Item: model.ItemLabel},
 		{Name: "diagnostic", Type: input.Textarea()},
 		{Name: "prescription", Type: input.Textarea()},
@@ -28,8 +27,8 @@ var MedicalHistoryModel = model.Definition{
 		{Name: "finished_at", Type: model.NanoTime()},
 		{Name: "patient_name_snapshot", Type: input.Text(), Label: "patient name", NotNull: true},
 		{Name: "patient_rut_snapshot", Type: model.Text()},
-		{Name: "doctor_name_snapshot", Type: input.Text(), Label: "doctor name", NotNull: true},
-		{Name: "doctor_specialty_snapshot", Type: input.Text(), Label: fmt.Err("doctor", "specialty", "snapshot").Error()},
+		{Name: "doctor_name_snapshot", Type: input.Text(), Label: "doctor name", NotNull: true, Item: model.ItemDescription},
+		{Name: "doctor_specialty_snapshot", Type: input.Text()},
 		{Name: "updated_at", Type: model.NanoTime(), NotNull: true, ServerOnly: true},
 	},
 }
@@ -51,7 +50,7 @@ var CreateVisitArgsModel = model.Definition{
 		{Name: "service_id", Type: input.Text()},
 		{Name: "diagnostic", Type: input.Textarea()},
 		{Name: "prescription", Type: input.Textarea()},
-		{Name: "doctor_specialty_snapshot", Type: input.Text(), Label: fmt.Err("doctor", "specialty", "snapshot").Error()},
+		{Name: "doctor_specialty_snapshot", Type: input.Text()},
 	},
 }
 
@@ -59,7 +58,6 @@ var MyAgendaArgsModel = model.Definition{
 	Name: "my_agenda_args",
 	Wire: true,
 	Fields: model.Fields{
-		{Name: "tenant_id", Type: model.Text()},
 		{Name: "user_id", Type: model.Text()},
 		{Name: "date", Type: model.Text()},
 	},
@@ -74,6 +72,9 @@ var AgendaEntryModel = model.Definition{
 		{Name: "time_label", Type: model.Text()},
 		{Name: "reservation_id", Type: model.Text()},
 		{Name: "service_id", Type: model.Text()},
+		{Name: "service_name", Type: model.Text()},
+		{Name: "patient_age", Type: model.Int()},  // años cumplidos; 0 si no hay fecha de nacimiento
+		{Name: "reservation_status", Type: model.Text()}, // uno de los Reservation* de const.go
 	},
 }
 
@@ -82,20 +83,17 @@ var MyAgendaResultModel = model.Definition{
 	Allow: model.Read,
 	Rules: model.Rules{Read: model.AddMyBusinessRule},
 	Fields: model.Fields{
-		{Name: "tenant_id", Type: model.Text(), OmitEmpty: true}, // filter
 		{Name: "date", Type: model.Text(), OmitEmpty: true},      // filter
-		{Name: "staff_id", Type: model.Text()},
-		{Name: "doctor_name", Type: model.Text()},
-		{Name: "doctor_specialty", Type: model.Text()},
-		{Name: "entries", Type: model.StructSlice(&AgendaEntryModel)},
+		// Resultado: OmitEmpty para que el filtro (solo date) viaje en la query de un GET sin campos vacíos ni un array.
+		{Name: "staff_id", Type: model.Text(), OmitEmpty: true},
+		{Name: "doctor_name", Type: model.Text(), OmitEmpty: true},
+		{Name: "doctor_specialty", Type: model.Text(), OmitEmpty: true},
+		{Name: "entries", Type: model.StructSlice(&AgendaEntryModel), OmitEmpty: true},
 	},
 }
 
-var (
-	ErrNotFound = model.NotFound(fmt.Err("visit", "not", "found").Error())
-)
-
 const (
+	ErrNotFound    model.NotFound = "visit not found"
 	ErrMissingArgs model.Invalid  = "missing required arguments"
 	ErrImportDate  model.Invalid  = "an imported visit needs the date it happened"
 	ErrIdTaken     model.Conflict = "visit id already used by another patient"
@@ -141,7 +139,6 @@ var RecentPatientsModel = model.Definition{
 	Allow: model.Read,
 	Rules: model.Rules{Read: model.AddMyBusinessRule},
 	Fields: model.Fields{
-		{Name: "tenant_id", Type: model.Text(), OmitEmpty: true}, // filter field
 		{Name: "limit", Type: model.Int(), OmitEmpty: true},      // filter field
 	},
 }

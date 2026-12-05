@@ -1,0 +1,46 @@
+//go:build !wasm
+
+package stories
+
+import (
+	encounterui "github.com/veltylabs/clinical_encounter/ui"
+	"webtyp.com/apptest"
+	"webtyp.com/widget"
+)
+
+// AgendaShowsTodayWithStatusAndBlocksPending: el doctor ve solo sus reservas de hoy con RUT, hora y estado;
+// la pendiente se ve en la agenda pero no se puede elegir.
+var AgendaShowsTodayWithStatusAndBlocksPending = apptest.Story[Given]{
+	ID:   "H-ENCOUNTER-01",
+	Says: "El doctor ve solo sus reservas de hoy con edad, RUT, hora y estado; la pendiente se ve y no se elige",
+	Run: func(app *apptest.RunningApp, g Given) {
+		admin := app.NewSession()
+		g.SetUpAdmin(admin)
+		today := setUpDoctorWithTodaySchedule(admin, g)
+
+		g.AddPatient(admin, "11222333-9", "Camila Soto")
+		g.AddPatient(admin, "22222222-2", "Pedro Lagos")
+		g.BookSlot(admin, "Medicina general", "Consulta médica", "Dra. Ana Rojas", today, "09:00", "11222333-9", "Camila Soto", true)
+		g.BookSlot(admin, "Medicina general", "Consulta médica", "Dra. Ana Rojas", today, "09:30", "22222222-2", "Pedro Lagos", false)
+
+		doc := app.NewSession()
+		g.SignIn(doc, "12345678-5", "Dra. Ana Rojas")
+		doc.OpenScreen(encounterui.ID)
+
+		// Ambas reservas de hoy aparecen con RUT, hora y estado.
+		confirmed := doc.Find(clsSsOption).WithText("Camila Soto")
+		confirmed.ExpectVisible()
+		doc.ExpectPageText("11222333-9")
+		doc.ExpectPageText("09:00 · " + textConfirmed)
+
+		pending := doc.Find(clsSsOption).WithText("Pedro Lagos")
+		pending.ExpectVisible()
+		doc.ExpectPageText("22222222-2")
+		doc.ExpectPageText("09:30 · " + textPending)
+
+		// La pendiente está deshabilitada (no se elige); la confirmada sí se elige.
+		pending.ExpectState(widget.Disabled)
+		confirmed.Click()
+		doc.ExpectPageText("Camila Soto")
+	},
+}

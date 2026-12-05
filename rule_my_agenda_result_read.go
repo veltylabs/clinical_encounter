@@ -9,7 +9,7 @@ func (p *MyAgendaResult) Read(a crud.CurrentUser, filter *MyAgendaResult, args c
 	if filter.Date == "" {
 		return nil, ErrMissingArgs
 	}
-	res, err := m.MyAgenda(MyAgendaArgs{TenantId: filter.TenantId, UserId: a.UserID, Date: filter.Date})
+	res, err := m.MyAgenda(MyAgendaArgs{UserId: a.UserID, Date: filter.Date})
 	if err != nil {
 		return nil, err
 	}
