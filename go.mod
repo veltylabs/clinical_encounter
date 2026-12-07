@@ -37,7 +37,7 @@ require (
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.3 // indirect
 	webtyp.com/font v0.0.6 // indirect
-	webtyp.com/icons v0.0.47 // indirect
+	webtyp.com/icons v0.0.48 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 	webtyp.com/widget v0.6.59 // indirect
