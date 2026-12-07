@@ -40,6 +40,6 @@ require (
 	webtyp.com/icons v0.0.48 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
-	webtyp.com/widget v0.6.59 // indirect
+	webtyp.com/widget v0.6.60 // indirect
 	webtyp.com/widgetstyle v0.0.2 // indirect
 )
