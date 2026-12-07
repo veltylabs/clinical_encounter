@@ -143,6 +143,26 @@ var RecentPatientsModel = model.Definition{
 	},
 }
 
+// AttachmentModel es un adjunto de la ficha: una foto tomada o un archivo subido (foto o PDF, hasta 10 MB), una fila
+// por archivo (ARCHITECTURE D46). crud guarda los bytes en el almacén de archivos de la app y deja aquí su clave, su tipo leído de
+// los bytes y su tamaño.
+//
+// Ejemplo: &Attachment{MedicalHistoryId: "ficha-1"} y el archivo como cuerpo de la operación create.
+var AttachmentModel = model.Definition{
+	Name:  "attachment",
+	Allow: model.Create | model.Read | model.Delete,
+	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.AddMyBusinessRule, Delete: model.AddMyBusinessRule},
+	Fields: model.Fields{
+		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, OmitEmpty: true},
+		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
+		{Name: "medical_history_id", Type: model.Text(), Ref: &MedicalHistoryModel, DB: &model.FieldDB{RefColumn: "id"}, NotNull: true},
+		{Name: "file", Type: input.ScanFile(10485760), Label: "Attachments", Item: model.ItemLabel},
+		{Name: "file_type", Type: model.Text(), ServerOnly: true},
+		{Name: "file_size", Type: model.Int(), ServerOnly: true},
+		{Name: "created_at", Type: model.NanoTime(), OmitEmpty: true, ServerOnly: true},
+	},
+}
+
 var Definition = model.ModuleDefinition{
 	Name: "clinical_encounter",
 	Entities: []model.Definition{
@@ -150,5 +170,6 @@ var Definition = model.ModuleDefinition{
 		EncounterSupplyModel,
 		MyAgendaResultModel,
 		RecentPatientsModel,
+		AttachmentModel,
 	},
 }

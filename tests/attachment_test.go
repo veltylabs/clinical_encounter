@@ -1,0 +1,94 @@
+package tests
+
+import (
+	"strings"
+	"testing"
+
+	clinicalencounter "github.com/veltylabs/clinical_encounter"
+	"webtyp.com/crud"
+	"webtyp.com/model"
+	"webtyp.com/orm"
+	"webtyp.com/router"
+	"webtyp.com/storage/mem"
+)
+
+var opAttachment = router.Operation{Module: clinicalencounter.ModelName, Entity: "attachment", Action: model.Create}
+
+// attach sube file como adjunto de la ficha visitID, actuando como el doctor d1, y responde el error.
+func attach(t *testing.T, m *clinicalencounter.Module, visitID string, file []byte) error {
+	t.Helper()
+	var got clinicalencounter.Attachment
+	var callErr error
+	caller := crud.LoopbackActingAs(nil, "d1", m)
+	caller.(router.FileSender).SendFile(opAttachment, &clinicalencounter.Attachment{MedicalHistoryId: visitID}, file, &got, func(err error) { callErr = err })
+	return callErr
+}
+
+// attachments lee los adjuntos de la ficha visitID.
+func attachments(m *clinicalencounter.Module, visitID string) (clinicalencounter.AttachmentList, error) {
+	var rows clinicalencounter.AttachmentList
+	var callErr error
+	crud.LoopbackActingAs(nil, "d1", m).Call(router.Operation{Module: clinicalencounter.ModelName, Entity: "attachment", Action: model.Read},
+		&crud.ReadArgs{Filter: &clinicalencounter.Attachment{MedicalHistoryId: visitID}}, &rows, func(err error) { callErr = err })
+	return rows, callErr
+}
+
+// moduleWithFiles arma el módulo con la ficha abierta v1; los archivos van al almacén en memoria de TestMain.
+func moduleWithFiles(t *testing.T) *clinicalencounter.Module {
+	t.Helper()
+	m, err := clinicalencounter.New(orm.New(mem.New()), clinicalencounter.Deps{TenantID: "t1", IDs: &testIDGen{}})
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+	newVisit(t, m)
+	return m
+}
+
+// Un PDF subido a una ficha abierta queda como un adjunto de esa ficha, con el tipo leído de los bytes.
+func TestAttachment_AddedToAnOpenVisit(t *testing.T) {
+	m := moduleWithFiles(t)
+	if err := attach(t, m, "v1", []byte("%PDF-1.7 informe")); err != nil {
+		t.Fatalf("attach: %v", err)
+	}
+	rows, err := attachments(m, "v1")
+	if err != nil || len(rows) != 1 {
+		t.Fatalf("la ficha debe tener 1 adjunto, got %d, %v", len(rows), err)
+	}
+	if rows[0].FileType != "application/pdf" || rows[0].File == "" {
+		t.Errorf("el adjunto guarda su clave y el tipo leído de los bytes, got %+v", rows[0])
+	}
+}
+
+// Una ficha cerrada no recibe adjuntos: lo que quedó al cerrar la atención no se toca (D15).
+func TestAttachment_ClosedVisitRefusesIt(t *testing.T) {
+	m := moduleWithFiles(t)
+	var closeErr error
+	crud.LoopbackActingAs(nil, "d1", m).Call(router.Operation{Module: clinicalencounter.ModelName, Entity: "medical_history", Action: model.Update},
+		&crud.UpdateArgs{IDs: []string{"v1"}, Fields: []string{"status"}, Record: &clinicalencounter.MedicalHistory{Status: clinicalencounter.StatusCompleted}},
+		nil, func(err error) { closeErr = err })
+	if closeErr != nil {
+		t.Fatalf("cerrar la ficha: %v", closeErr)
+	}
+	if err := attach(t, m, "v1", []byte("%PDF-1.7 tarde")); err == nil || !strings.Contains(err.Error(), clinicalencounter.ErrVisitClosed.Error()) {
+		t.Fatalf("una ficha cerrada debe rechazar el adjunto con ErrVisitClosed, got %v", err)
+	}
+}
+
+// Un tipo que el campo no acepta (SVG ejecuta JavaScript) no se guarda.
+func TestAttachment_RefusedTypeIsNotStored(t *testing.T) {
+	m := moduleWithFiles(t)
+	if err := attach(t, m, "v1", []byte("<svg xmlns='http://www.w3.org/2000/svg'></svg>")); err == nil {
+		t.Fatal("un SVG debe rechazarse")
+	}
+	if rows, _ := attachments(m, "v1"); len(rows) != 0 {
+		t.Errorf("un archivo rechazado no deja fila, got %d", len(rows))
+	}
+}
+
+// Los adjuntos se leen siempre de una ficha: sin ficha no hay lista (nunca todos).
+func TestAttachment_ListNeedsAVisit(t *testing.T) {
+	m := moduleWithFiles(t)
+	if _, err := attachments(m, ""); err == nil || !strings.Contains(err.Error(), clinicalencounter.ErrAttachmentNeedsVisit.Error()) {
+		t.Fatalf("leer sin ficha debe responder ErrAttachmentNeedsVisit, got %v", err)
+	}
+}

@@ -4,16 +4,17 @@ go 1.27.4
 
 require (
 	webtyp.com/components v0.8.87
-	webtyp.com/crud v0.0.28
+	webtyp.com/crud v0.0.31
 	webtyp.com/ddl v0.0.62
 	webtyp.com/dom v0.13.37
 	webtyp.com/events v0.1.17
+	webtyp.com/files v0.0.4
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.87
 	webtyp.com/html v0.0.36
 	webtyp.com/input v0.2.9
 	webtyp.com/lang v0.1.25
-	webtyp.com/layout v0.3.171
+	webtyp.com/layout v0.3.172
 	webtyp.com/model v0.2.30
 	webtyp.com/msgtype v0.1.2
 	webtyp.com/notify v0.2.2
@@ -35,7 +36,6 @@ require (
 	webtyp.com/css v0.4.38 // indirect
 	webtyp.com/definitioncheck v0.0.10 // indirect
 	webtyp.com/escape v0.1.0 // indirect
-	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.3 // indirect
 	webtyp.com/font v0.0.6 // indirect
 	webtyp.com/icons v0.0.48 // indirect

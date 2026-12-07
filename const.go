@@ -36,3 +36,4 @@ const (
 func Attendable(reservationStatus string) bool {
 	return reservationStatus == ReservationConfirmed || reservationStatus == ReservationCompleted
 }
+
