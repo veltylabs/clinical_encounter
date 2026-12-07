@@ -110,6 +110,12 @@ func (m *MedicalHistory) Item() model.Item {
 	return model.Item{ID: m.Id, Label: m.Reason, Description: m.DoctorNameSnapshot, Badge: fmt.Convert(int64(m.AttentionAt)).String()}
 }
 
+func (*MedicalHistory) Children() []model.Child {
+	return []model.Child{
+		{Definition: &AttachmentModel, ParentField: "medical_history_id", NewList: func() model.TableSlice { return &AttachmentList{} }},
+	}
+}
+
 var MedicalHistory_ = struct {
 	Id string
 	TenantId string

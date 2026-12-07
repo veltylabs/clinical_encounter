@@ -10,12 +10,12 @@ require (
 	webtyp.com/events v0.1.17
 	webtyp.com/files v0.0.4
 	webtyp.com/fmt v1.0.5
-	webtyp.com/form v0.4.87
+	webtyp.com/form v0.4.88
 	webtyp.com/html v0.0.36
 	webtyp.com/input v0.2.9
 	webtyp.com/lang v0.1.25
-	webtyp.com/layout v0.3.172
-	webtyp.com/model v0.2.30
+	webtyp.com/layout v0.3.173
+	webtyp.com/model v0.2.31
 	webtyp.com/msgtype v0.1.2
 	webtyp.com/notify v0.2.2
 	webtyp.com/orm v0.12.45
@@ -24,7 +24,7 @@ require (
 	webtyp.com/svg v0.3.46
 	webtyp.com/time v0.6.8
 	webtyp.com/unixid v0.3.1
-	webtyp.com/view v0.6.115
+	webtyp.com/view v0.6.117
 )
 
 require (

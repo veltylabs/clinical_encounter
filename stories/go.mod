@@ -5,7 +5,7 @@ go 1.27.4
 replace github.com/veltylabs/clinical_encounter => ..
 
 require (
-	github.com/veltylabs/clinical_encounter v0.2.105
+	github.com/veltylabs/clinical_encounter v0.2.106
 	webtyp.com/apptest v0.0.11
 	webtyp.com/components v0.8.87
 	webtyp.com/lang v0.1.25
@@ -21,7 +21,7 @@ require (
 	golang.org/x/mod v0.41.0 // indirect
 	golang.org/x/sync v0.23.0 // indirect
 	golang.org/x/tools v0.51.0 // indirect
-	webtyp.com/artifacts v0.1.1 // indirect
+	webtyp.com/artifacts v0.1.20 // indirect
 	webtyp.com/await v0.1.2 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
@@ -47,7 +47,7 @@ require (
 	webtyp.com/filetype v0.1.3 // indirect
 	webtyp.com/fmt v1.0.5 // indirect
 	webtyp.com/font v0.0.6 // indirect
-	webtyp.com/form v0.4.87 // indirect
+	webtyp.com/form v0.4.88 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/html v0.0.36 // indirect
 	webtyp.com/icons v0.0.48 // indirect
@@ -56,10 +56,10 @@ require (
 	webtyp.com/js v0.1.11 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
-	webtyp.com/layout v0.3.172 // indirect
+	webtyp.com/layout v0.3.173 // indirect
 	webtyp.com/mcp v0.3.45 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
-	webtyp.com/model v0.2.30 // indirect
+	webtyp.com/model v0.2.31 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/notify v0.2.2 // indirect
@@ -75,7 +75,7 @@ require (
 	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/unixid v0.3.1 // indirect
-	webtyp.com/view v0.6.115 // indirect
+	webtyp.com/view v0.6.117 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
 	webtyp.com/widgetstyle v0.0.2 // indirect
 )

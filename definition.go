@@ -155,7 +155,7 @@ var AttachmentModel = model.Definition{
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, OmitEmpty: true},
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
-		{Name: "medical_history_id", Type: model.Text(), Ref: &MedicalHistoryModel, DB: &model.FieldDB{RefColumn: "id"}, NotNull: true},
+		{Name: "medical_history_id", Type: model.Text(), Ref: &MedicalHistoryModel, DB: &model.FieldDB{RefColumn: "id"}, NotNull: true, ShownInParentForm: true},
 		{Name: "file", Type: input.ScanFile(10485760), Label: "Attachments", Item: model.ItemLabel},
 		{Name: "file_type", Type: model.Text(), ServerOnly: true},
 		{Name: "file_size", Type: model.Int(), ServerOnly: true},
