@@ -28,7 +28,7 @@ var MedicalHistoryModel = model.Definition{
 		{Name: "patient_name_snapshot", Type: input.Text(), Label: "patient name", NotNull: true},
 		{Name: "patient_rut_snapshot", Type: model.Text()},
 		{Name: "doctor_name_snapshot", Type: input.Text(), Label: "doctor name", NotNull: true, Item: model.ItemDescription},
-		{Name: "doctor_specialty_snapshot", Type: input.Text()},
+		{Name: "doctor_specialty_snapshot", Type: input.Text(), Label: "doctor specialty"},
 		{Name: "updated_at", Type: model.NanoTime(), NotNull: true, ServerOnly: true},
 	},
 }
@@ -50,7 +50,7 @@ var CreateVisitArgsModel = model.Definition{
 		{Name: "service_id", Type: input.Text()},
 		{Name: "diagnostic", Type: input.Textarea()},
 		{Name: "prescription", Type: input.Textarea()},
-		{Name: "doctor_specialty_snapshot", Type: input.Text()},
+		{Name: "doctor_specialty_snapshot", Type: input.Text(), Label: "doctor specialty"},
 	},
 }
 
@@ -73,7 +73,7 @@ var AgendaEntryModel = model.Definition{
 		{Name: "reservation_id", Type: model.Text()},
 		{Name: "service_id", Type: model.Text()},
 		{Name: "service_name", Type: model.Text()},
-		{Name: "patient_age", Type: model.Int()},  // años cumplidos; 0 si no hay fecha de nacimiento
+		{Name: "patient_age", Type: model.Int()},         // años cumplidos; 0 si no hay fecha de nacimiento
 		{Name: "reservation_status", Type: model.Text()}, // uno de los Reservation* de const.go
 	},
 }
@@ -83,7 +83,7 @@ var MyAgendaResultModel = model.Definition{
 	Allow: model.Read,
 	Rules: model.Rules{Read: model.AddMyBusinessRule},
 	Fields: model.Fields{
-		{Name: "date", Type: model.Text(), OmitEmpty: true},      // filter
+		{Name: "date", Type: model.Text(), OmitEmpty: true}, // filter
 		// Resultado: OmitEmpty para que el filtro (solo date) viaje en la query de un GET sin campos vacíos ni un array.
 		{Name: "staff_id", Type: model.Text(), OmitEmpty: true},
 		{Name: "doctor_name", Type: model.Text(), OmitEmpty: true},
@@ -93,7 +93,7 @@ var MyAgendaResultModel = model.Definition{
 }
 
 const (
-	ErrNotFound    model.NotFound = "visit not found"
+	ErrNotFound    model.NotFound = "this visit does not exist"
 	ErrMissingArgs model.Invalid  = "missing required arguments"
 	ErrImportDate  model.Invalid  = "an imported visit needs the date it happened"
 	ErrIdTaken     model.Conflict = "visit id already used by another patient"
@@ -139,7 +139,7 @@ var RecentPatientsModel = model.Definition{
 	Allow: model.Read,
 	Rules: model.Rules{Read: model.AddMyBusinessRule},
 	Fields: model.Fields{
-		{Name: "limit", Type: model.Int(), OmitEmpty: true},      // filter field
+		{Name: "limit", Type: model.Int(), OmitEmpty: true}, // filter field
 	},
 }
 

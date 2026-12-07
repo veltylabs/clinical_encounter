@@ -7,7 +7,7 @@ import (
 )
 
 func TestSentinelErrorTexts(t *testing.T) {
-	if got := clinicalencounter.ErrNotFound.Error(); got != "visit not found" {
+	if got := clinicalencounter.ErrNotFound.Error(); got != "this visit does not exist" {
 		t.Errorf("expected ErrNotFound to be 'visit not found', got %q", got)
 	}
 	if got := clinicalencounter.ErrMissingArgs.Error(); got != "missing required arguments" {

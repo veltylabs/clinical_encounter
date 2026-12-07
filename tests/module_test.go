@@ -24,7 +24,7 @@ func TestNew_ConfigValidation(t *testing.T) {
 	}{
 		{
 			name:    "no supply deps -> ok, supplyOff",
-			deps:    clinicalencounter.Deps{TenantID: "t1", },
+			deps:    clinicalencounter.Deps{TenantID: "t1"},
 			wantErr: false,
 		},
 		{

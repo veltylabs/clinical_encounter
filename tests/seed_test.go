@@ -51,7 +51,7 @@ func TestSeedLoad(t *testing.T) {
 
 func TestSeedLoadTwice(t *testing.T) {
 	db := orm.New(mem.New())
-	m, _ := clinicalencounter.New(db, clinicalencounter.Deps{TenantID: "t1", })
+	m, _ := clinicalencounter.New(db, clinicalencounter.Deps{TenantID: "t1"})
 	opt := ceseed.LoadOptions{
 		Patients: []ceseed.PatientSeed{
 			{ID: "p1", Name: "Patient One", DocumentNumber: "11111111-1"},

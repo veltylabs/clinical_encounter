@@ -1,23 +1,15 @@
-//go:build !wasm
-
-package ui
+package buildassets
 
 import (
 	"webtyp.com/svg"
 	"webtyp.com/svg/sprite"
 )
 
-// Icons es un tipo que aloja IconID/IconSvg para su descubrimiento y uso en config.
-type Icons struct{}
-
-func (m *Icons) IconID() string {
-	return "clinical_encounter"
-}
-
 // Mismo glifo que el demo webtyp/layout/platformd/modules/medicalhistory
 // que este módulo lleva a producción — un portapapeles con una insignia de
 // check y dos líneas de lista.
-func (m *Icons) IconSvg() *sprite.Sprite {
+// sitec lo ejecuta al construir (buildassets): nada de esto llega al navegador.
+func IconSvg() *sprite.Sprite {
 	return sprite.NewSprite(
 		sprite.Define(svg.Icon("clinical_encounter"), "0 0 16 16",
 			sprite.Path("m13.69 2.75h-3.938c0-0.9669-0.7831-1.75-1.75-1.75s-1.75 0.7831-1.75 1.75h-3.938c-0.2415 0-0.4375 0.196-0.4375 0.4375v11.38c0 0.2415 0.196 0.4375 0.4375 0.4375h11.38c0.2415 0 0.4375-0.196 0.4375-0.4375v-11.38c0-0.2415-0.196-0.4375-0.4375-0.4375zm-5.688-0.875c0.483 0 0.875 0.392 0.875 0.875s-0.392 0.875-0.875 0.875-0.875-0.392-0.875-0.875 0.392-0.875 0.875-0.875zm5.25 12.25h-10.5v-10.5h1.75v1.312c0 0.2415 0.196 0.4375 0.4375 0.4375h6.125c0.2415 0 0.4375-0.196 0.4375-0.4375v-1.312h1.75z"),
