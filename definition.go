@@ -152,6 +152,9 @@ var AttachmentModel = model.Definition{
 	Name:  "attachment",
 	Allow: model.Create | model.Read | model.Delete,
 	Rules: model.Rules{Create: model.AddMyBusinessRule, Read: model.AddMyBusinessRule, Delete: model.AddMyBusinessRule},
+	// El doctor quita con ✕ un adjunto de su atención; la regla Delete dice cuándo (ficha abierta y paciente de su
+	// agenda de hoy): otro día ya no.
+	StaffAlsoDeletes: true,
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, OmitEmpty: true},
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},

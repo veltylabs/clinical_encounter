@@ -15,7 +15,7 @@ require (
 	webtyp.com/input v0.2.9
 	webtyp.com/lang v0.1.25
 	webtyp.com/layout v0.3.176
-	webtyp.com/model v0.2.31
+	webtyp.com/model v0.2.32
 	webtyp.com/msgtype v0.1.2
 	webtyp.com/notify v0.2.2
 	webtyp.com/orm v0.12.45
@@ -35,7 +35,7 @@ require (
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/css v0.4.39 // indirect
-	webtyp.com/definitioncheck v0.0.10 // indirect
+	webtyp.com/definitioncheck v0.0.14 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/filetype v0.1.4 // indirect
 	webtyp.com/font v0.0.6 // indirect

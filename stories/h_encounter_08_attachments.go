@@ -42,11 +42,12 @@ var AttachmentsShowAsTilesAndCrossRemoves = apptest.Story[Given]{
 
 		doc.ChooseFile(clinicalencounter.Attachment_.File, "informe.pdf", sampleReport)
 		tiles.ExpectCount(2)
-		pdf := doc.Find(thumbstrip.NameThumbStrip.Class(thumbstrip.PartName))
+		// La miniatura de un archivo que no es foto dice su tipo («PDF»).
+		pdf := tiles.WithText("PDF")
 		pdf.ExpectCount(1)
 
-		// La ✕ del PDF lo quita: queda solo la foto. La miniatura de un archivo que no es foto dice su tipo («PDF»).
-		tiles.WithText("PDF").Child(thumbstrip.NameThumbStrip.Class(thumbstrip.PartRemove)).Click()
+		// La ✕ del PDF lo quita: queda solo la foto.
+		pdf.Child(thumbstrip.NameThumbStrip.Class(thumbstrip.PartRemove)).Click()
 		tiles.ExpectCount(1)
 		pdf.ExpectCount(0)
 	},

@@ -5,8 +5,8 @@ go 1.27.4
 replace github.com/veltylabs/clinical_encounter => ..
 
 require (
-	github.com/veltylabs/clinical_encounter v0.2.109
-	webtyp.com/apptest v0.0.12
+	github.com/veltylabs/clinical_encounter v0.2.110
+	webtyp.com/apptest v0.0.13
 	webtyp.com/components v0.8.95
 	webtyp.com/lang v0.1.25
 	webtyp.com/widget v0.6.60
@@ -33,7 +33,7 @@ require (
 	webtyp.com/css v0.4.39 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.62 // indirect
-	webtyp.com/definitioncheck v0.0.10 // indirect
+	webtyp.com/definitioncheck v0.0.14 // indirect
 	webtyp.com/deploy v0.2.120 // indirect
 	webtyp.com/devbrowser v0.6.42 // indirect
 	webtyp.com/device v0.1.3 // indirect
@@ -59,7 +59,7 @@ require (
 	webtyp.com/layout v0.3.176 // indirect
 	webtyp.com/mcp v0.3.45 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
-	webtyp.com/model v0.2.31 // indirect
+	webtyp.com/model v0.2.32 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/notify v0.2.2 // indirect

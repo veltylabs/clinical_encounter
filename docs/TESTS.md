@@ -41,3 +41,5 @@
 | [TestAttachment_ClosedVisitRefusesIt](../tests/attachment_test.go) | Una ficha cerrada rechaza el adjunto con ErrVisitClosed |
 | [TestAttachment_RefusedTypeIsNotStored](../tests/attachment_test.go) | Un archivo de tipo no permitido no se guarda |
 | [TestAttachment_ListNeedsAVisit](../tests/attachment_test.go) | Listar adjuntos sin ficha responde ErrAttachmentNeedsVisit |
+| [TestAttachment_RemovedWhileTheVisitIsOpen](../tests/attachment_test.go) | Mientras la ficha está abierta, la ✕ quita el adjunto |
+| [TestAttachment_ClosedVisitKeepsIt](../tests/attachment_test.go) | Cerrada la atención, el adjunto queda y la ✕ responde ErrVisitClosed |

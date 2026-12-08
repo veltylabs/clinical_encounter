@@ -92,3 +92,57 @@ func TestAttachment_ListNeedsAVisit(t *testing.T) {
 		t.Fatalf("leer sin ficha debe responder ErrAttachmentNeedsVisit, got %v", err)
 	}
 }
+
+// removeAttachment quita el adjunto id (la ✕), actuando como el doctor d1, y responde el error.
+func removeAttachment(m *clinicalencounter.Module, id string) error {
+	var callErr error
+	crud.LoopbackActingAs(nil, "d1", m).Call(router.Operation{Module: clinicalencounter.ModelName, Entity: "attachment", Action: model.Delete},
+		&crud.DeleteArgs{IDs: []string{id}}, nil, func(err error) { callErr = err })
+	return callErr
+}
+
+// closeVisit cierra la ficha v1 (la atención terminó).
+func closeVisit(t *testing.T, m *clinicalencounter.Module) {
+	t.Helper()
+	var closeErr error
+	crud.LoopbackActingAs(nil, "d1", m).Call(router.Operation{Module: clinicalencounter.ModelName, Entity: "medical_history", Action: model.Update},
+		&crud.UpdateArgs{IDs: []string{"v1"}, Fields: []string{"status"}, Record: &clinicalencounter.MedicalHistory{Status: clinicalencounter.StatusCompleted}},
+		nil, func(err error) { closeErr = err })
+	if closeErr != nil {
+		t.Fatalf("cerrar la ficha: %v", closeErr)
+	}
+}
+
+// Mientras la ficha está abierta, la ✕ quita el adjunto (D7).
+func TestAttachment_RemovedWhileTheVisitIsOpen(t *testing.T) {
+	m := moduleWithFiles(t)
+	if err := attach(t, m, "v1", []byte("%PDF-1.7 equivocado")); err != nil {
+		t.Fatalf("attach: %v", err)
+	}
+	rows, _ := attachments(m, "v1")
+	if len(rows) != 1 {
+		t.Fatalf("la ficha debe tener 1 adjunto, got %d", len(rows))
+	}
+	if err := removeAttachment(m, rows[0].Id); err != nil {
+		t.Fatalf("quitar el adjunto de una ficha abierta: %v", err)
+	}
+	if rows, _ := attachments(m, "v1"); len(rows) != 0 {
+		t.Errorf("la ✕ debe quitar el adjunto, quedan %d", len(rows))
+	}
+}
+
+// Cerrada la atención, el adjunto queda: la ✕ responde ErrVisitClosed (D15).
+func TestAttachment_ClosedVisitKeepsIt(t *testing.T) {
+	m := moduleWithFiles(t)
+	if err := attach(t, m, "v1", []byte("%PDF-1.7 entregado")); err != nil {
+		t.Fatalf("attach: %v", err)
+	}
+	rows, _ := attachments(m, "v1")
+	closeVisit(t, m)
+	if err := removeAttachment(m, rows[0].Id); err == nil || !strings.Contains(err.Error(), clinicalencounter.ErrVisitClosed.Error()) {
+		t.Fatalf("una ficha cerrada debe conservar el adjunto con ErrVisitClosed, got %v", err)
+	}
+	if rows, _ := attachments(m, "v1"); len(rows) != 1 {
+		t.Errorf("el adjunto debe seguir, got %d", len(rows))
+	}
+}
