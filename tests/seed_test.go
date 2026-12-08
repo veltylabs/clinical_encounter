@@ -6,9 +6,13 @@ import (
 
 	clinicalencounter "github.com/veltylabs/clinical_encounter"
 	ceseed "github.com/veltylabs/clinical_encounter/seed"
+	"webtyp.com/crud"
 	"webtyp.com/events/inprocess"
+	"webtyp.com/model"
 	"webtyp.com/orm"
+	"webtyp.com/router"
 	"webtyp.com/storage/mem"
+	"webtyp.com/view"
 )
 
 func TestSeedLoad(t *testing.T) {
@@ -72,5 +76,46 @@ func TestSeedLoadTwice(t *testing.T) {
 
 	if len(data1.Visits) != len(data2.Visits) {
 		t.Fatalf("expected same number of visits, got %d and %d", len(data1.Visits), len(data2.Visits))
+	}
+}
+
+// demoRead lee, como el usuario de la demo y por la operación de la pantalla, las filas de entity que cumplen filter.
+func demoRead(t *testing.T, d view.Demo, entity string, filter model.Model, into model.Decodable) {
+	t.Helper()
+	var callErr error
+	crud.LoopbackActingAs(nil, d.ActingAs, d.Modules...).Call(
+		router.Operation{Module: clinicalencounter.ModelName, Entity: entity, Action: model.Read},
+		&crud.ReadArgs{Filter: filter}, into, func(err error) { callErr = err })
+	if callErr != nil {
+		t.Fatalf("leer %s como en pantalla: %v", entity, callErr)
+	}
+}
+
+// La demo trae un caso por estado y cada uno se lee por la misma operación (y validación) que la pantalla: Juan con
+// ficha y dos adjuntos, Pedro con ficha sin adjuntos, Ana sin fichas.
+func TestSeed_DemoHasOneCasePerStateReadableFromTheScreen(t *testing.T) {
+	d, err := ceseed.Demo()
+	if err != nil {
+		t.Fatalf("Demo: %v", err)
+	}
+	for _, c := range []struct {
+		patient string
+		records int
+	}{{"pat1", 1}, {"pat3", 1}, {"pat4", 0}} {
+		var rows clinicalencounter.MedicalHistoryList
+		demoRead(t, d, clinicalencounter.MedicalHistoryModel.Name, &clinicalencounter.MedicalHistory{PatientId: c.patient}, &rows)
+		if len(rows) != c.records {
+			t.Errorf("%s: want %d fichas, got %d", c.patient, c.records, len(rows))
+		}
+	}
+	for _, c := range []struct {
+		visit       string
+		attachments int
+	}{{"visit1", 2}, {"visit3", 0}} {
+		var rows clinicalencounter.AttachmentList
+		demoRead(t, d, clinicalencounter.AttachmentModel.Name, &clinicalencounter.Attachment{MedicalHistoryId: c.visit}, &rows)
+		if len(rows) != c.attachments {
+			t.Errorf("%s: want %d adjuntos, got %d", c.visit, c.attachments, len(rows))
+		}
 	}
 }

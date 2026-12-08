@@ -22,6 +22,7 @@
 | [TestListRecentPatients_RespectsLimit](../tests/patients_test.go) | regla |
 | [TestSeedLoad](../tests/seed_test.go) | regla |
 | [TestSeedLoadTwice](../tests/seed_test.go) | regla |
+| [TestSeed_DemoHasOneCasePerStateReadableFromTheScreen](../tests/seed_test.go) | La demo trae un caso por estado (ficha con adjuntos, ficha sin adjuntos, sin fichas) y cada uno se lee por la misma operación y validación que la pantalla |
 | [TestSentinelErrorTexts](../tests/sentinels_test.go) | regla |
 | [TestStage3_SupplyRules](../tests/supply_test.go) | regla |
 | [TestStage4_SupplyOperations](../tests/supply_test.go) | regla |

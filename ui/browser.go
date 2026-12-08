@@ -27,6 +27,10 @@ const (
 	textCompleted   lang.Text = "Completed"
 	textNoShow      lang.Text = "No show"
 	textConflicted  lang.Text = "Conflict"
+	// textConfirmAtReception explica por qué una reserva que no se atiende (pendiente) no se puede elegir.
+	textConfirmAtReception lang.Text = "confirm it at reception to attend"
+	// textNoRecords es lo que muestra la lista sin fichas: qué va ahí y cómo crear la primera.
+	textNoRecords lang.Text = "Choose a patient from today's agenda; if they have no records yet, press + to create the first one"
 )
 
 // statusText es la etiqueta visible de un estado de reserva.
@@ -47,18 +51,24 @@ func statusText(status string) string {
 }
 
 // optionOf es la fila del selector para una reserva del día: «Nombre, 66 años» / RUT (lo que el doctor usa en sus
-// documentos) / «09:35 · Confirmada». Solo una reserva que se atiende se puede elegir.
+// documentos) / «09:35 · Confirmada». Solo una reserva que se atiende se puede elegir; la que no, dice por qué
+// («21:20 · Pendiente · confírmela en recepción para atender»).
 func optionOf(e clinicalencounter.AgendaEntry) selectsearch.SsOption {
 	label := e.PatientName
 	if e.PatientAge > 0 {
 		label += ", " + fmt.Convert(e.PatientAge).String() + " " + lang.Translate(textYears).String()
 	}
+	attendable := clinicalencounter.Attendable(e.ReservationStatus)
+	description := e.TimeLabel + " · " + statusText(e.ReservationStatus)
+	if !attendable {
+		description += " · " + lang.Translate(textConfirmAtReception).String()
+	}
 	return selectsearch.SsOption{
 		ID:          e.ReservationId,
 		Label:       label,
 		Sublabel:    e.PatientDocument,
-		Description: e.TimeLabel + " · " + statusText(e.ReservationStatus),
-		Disabled:    !clinicalencounter.Attendable(e.ReservationStatus),
+		Description: description,
+		Disabled:    !attendable,
 	}
 }
 
@@ -168,7 +178,7 @@ func Screens(d view.BrowserDeps) []view.Screen {
 
 	v, err := crudview.New(crudview.Config{
 		ParentID:   ID,
-		Presenter:  clinicalencounter.NewView(d.Caller, view.WithFilter(a.patientFilter)),
+		Presenter:  clinicalencounter.NewView(d.Caller, view.WithFilter(a.patientFilter), view.WithEmpty(textNoRecords)),
 		IDs:        d.IDs,
 		Scope:      a.picker,
 		HideSearch: true,

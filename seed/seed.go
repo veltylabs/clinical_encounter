@@ -45,13 +45,13 @@ func Load(m *clinicalencounter.Module, tenantID string, opts ...LoadOptions) (Da
 
 	if len(patients) == 0 {
 		patients = []PatientSeed{
-			{ID: "demo-pat-1", Name: "Juan Pérez", DocumentNumber: "12.345.678-9"},
-			{ID: "demo-pat-2", Name: "María López", DocumentNumber: "9.876.543-2"},
+			{ID: "pat1", Name: "Juan Pérez", DocumentNumber: "12.345.678-9"},
+			{ID: "pat2", Name: "María López", DocumentNumber: "9.876.543-2"},
 		}
 	}
 	if len(doctors) == 0 {
 		doctors = []DoctorSeed{
-			{ID: "demo-doc-1", Name: "Dra. Soto", Specialty: "Pediatría"},
+			{ID: "doc1", Name: "Dra. Soto", Specialty: "Pediatría"},
 		}
 	}
 
@@ -63,7 +63,7 @@ func Load(m *clinicalencounter.Module, tenantID string, opts ...LoadOptions) (Da
 		if i >= 2 {
 			break
 		}
-		id := "demo-visit-" + fmt.Convert(i+1).String()
+		id := "visit" + fmt.Convert(i+1).String() // sin guiones: un id pasa la misma validación que en pantalla
 		v, err := m.CreateVisit(clinicalencounter.CreateVisitArgs{
 			TenantId:                tenantID,
 			Id:                      id,

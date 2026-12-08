@@ -5,9 +5,9 @@ go 1.27.4
 replace github.com/veltylabs/clinical_encounter => ..
 
 require (
-	github.com/veltylabs/clinical_encounter v0.2.108
-	webtyp.com/apptest v0.0.11
-	webtyp.com/components v0.8.94
+	github.com/veltylabs/clinical_encounter v0.2.109
+	webtyp.com/apptest v0.0.12
+	webtyp.com/components v0.8.95
 	webtyp.com/lang v0.1.25
 	webtyp.com/widget v0.6.60
 )
@@ -30,7 +30,7 @@ require (
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/crud v0.0.34 // indirect
-	webtyp.com/css v0.4.38 // indirect
+	webtyp.com/css v0.4.39 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.62 // indirect
 	webtyp.com/definitioncheck v0.0.10 // indirect
@@ -44,7 +44,7 @@ require (
 	webtyp.com/fetch v0.1.34 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
-	webtyp.com/filetype v0.1.3 // indirect
+	webtyp.com/filetype v0.1.4 // indirect
 	webtyp.com/fmt v1.0.5 // indirect
 	webtyp.com/font v0.0.6 // indirect
 	webtyp.com/form v0.4.88 // indirect
@@ -56,7 +56,7 @@ require (
 	webtyp.com/js v0.1.11 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
-	webtyp.com/layout v0.3.175 // indirect
+	webtyp.com/layout v0.3.176 // indirect
 	webtyp.com/mcp v0.3.45 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/model v0.2.31 // indirect
@@ -77,5 +77,5 @@ require (
 	webtyp.com/unixid v0.3.1 // indirect
 	webtyp.com/view v0.6.118 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
-	webtyp.com/widgetstyle v0.0.2 // indirect
+	webtyp.com/widgetstyle v0.0.4 // indirect
 )

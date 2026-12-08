@@ -15,8 +15,18 @@ import (
 const crudToggle = "cv-crudtoggle"
 
 var (
-	textConfirmed = lang.Translate("Confirmed").String()
-	textPending   = lang.Translate("Pending").String()
+	textConfirmed          = lang.Translate("Confirmed").String()
+	textPending            = lang.Translate("Pending").String()
+	textConfirmAtReception = lang.Translate("confirm it at reception to attend").String()
+	textNoRecords          = lang.Translate("Choose a patient from today's agenda; if they have no records yet, press + to create the first one").String()
+	textSaveRecordFirst    = lang.Translate("Save the record first").String()
+)
+
+// samplePhoto es una foto PNG mínima (1×1) y sampleReport un PDF mínimo: lo que el doctor elige en «Adjuntos».
+var (
+	samplePhoto = []byte{137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0, 0, 0, 144, 119, 83,
+		222, 0, 0, 0, 12, 73, 68, 65, 84, 120, 156, 99, 248, 207, 192, 0, 0, 3, 1, 1, 0, 201, 254, 146, 239, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130}
+	sampleReport = []byte("%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n")
 )
 
 // Given es lo que las historias de clinical_encounter necesitan de otros dominios, armado por la app.
@@ -44,6 +54,8 @@ var All = apptest.Stories[Given]{
 	NewEncounterPreFillsDoctorAndPatient,
 	LiveAgendaUpdatesWithoutReload,
 	PrivacyBlocksPatientNotInAgenda,
+	PatientWithoutRecordsSaysHowToStart,
+	AttachmentsShowAsTilesAndCrossRemoves,
 }
 
 func todayInZone(tz string) (dateYYYYMMDD string, weekday int) {

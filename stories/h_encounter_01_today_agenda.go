@@ -9,10 +9,10 @@ import (
 )
 
 // AgendaShowsTodayWithStatusAndBlocksPending: el doctor ve solo sus reservas de hoy con RUT, hora y estado;
-// la pendiente se ve en la agenda pero no se puede elegir.
+// la pendiente se ve en la agenda, no se puede elegir y dice que se confirma en recepción.
 var AgendaShowsTodayWithStatusAndBlocksPending = apptest.Story[Given]{
 	ID:   "H-ENCOUNTER-01",
-	Says: "El doctor ve solo sus reservas de hoy con edad, RUT, hora y estado; la pendiente se ve y no se elige",
+	Says: "El doctor ve solo sus reservas de hoy con edad, RUT, hora y estado; la pendiente se ve, no se elige y dice que se confirma en recepción",
 	Run: func(app *apptest.RunningApp, g Given) {
 		admin := app.NewSession()
 		g.SetUpAdmin(admin)
@@ -38,8 +38,9 @@ var AgendaShowsTodayWithStatusAndBlocksPending = apptest.Story[Given]{
 		doc.ExpectPageText("22222222-2")
 		doc.ExpectPageText("09:30 · " + textPending)
 
-		// La pendiente está deshabilitada (no se elige); la confirmada sí se elige.
+		// La pendiente está deshabilitada (no se elige) y dice por qué; la confirmada sí se elige.
 		pending.ExpectState(widget.Disabled)
+		doc.ExpectPageText("09:30 · " + textPending + " · " + textConfirmAtReception)
 		confirmed.Click()
 		doc.ExpectPageText("Camila Soto")
 	},
